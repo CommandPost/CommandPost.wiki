@@ -50,19 +50,91 @@ FaceCore is Apple's Face Recognition framework, which was [acquired from Polar R
 
 ### FxPlug
 
-TBC
+[The FxPlug SDK is a compact yet powerful image processing plug-in architecture that lets you create new effects for Final Cut Pro and Motion. ](https://developer.apple.com/library/content/documentation/AppleApplications/Conceptual/FXPlug_overview/FXPlugSDKOverview/FXPlugSDKOverview.html)
 
 ### Helium
 
-TBC
+Helium looks like it's the video processing engine for Final Cut Pro, and other ProApps (i.e. there's references to Shake in some of the frameworks).
+
+It looks like it's using [OpenGL's ARB Vertex](http://www.nvidia.com/docs/IO/8228/GDC2003_OGL_ARBVertexProgram.pdf) Programming language?
+
+It contains two "Plug-ins":
+
+- HCache
+- HConverter
+
+It contains several Frameworks:
+
+#### HeliumFilters
+
+Looks like it contains a bunch of OpenGL Shaders. Assuming it's a bunch of filters for Helium?
+
+#### HeliumRender
+
+Looks like it contains a bunch of OpenGL Shaders. Assuming it's the "render" engine for Helium?
+
+#### HeliumSenso
+
+Senso looks like the Optical Flow engine (possibly the same that originally came from Shake?).
+
+#### HeliumSensoCore
+
+Looks like more Optical Flow OpenGL functions.
+
+#### HeliumSensoCore2
+
+More Optical Flow code - but this looks less like OpenGL functions, and more like some kind of "interface"
 
 ### Lithium
 
-TBC
+Looks like another Framework for doing processing on the GPU using the [OpenGL Shading Language](https://en.wikipedia.org/wiki/OpenGL_Shading_Language). It has references to [Metal](https://developer.apple.com/metal/) as well. I'm ASSUMING that this the main Shader code.
+
+Has two .glsl files inside:
+
+- shadow.glsl
+- ShadowBlurFragShader.glsl
 
 ### LunaKit
 
-TBC
+This looks like the Framework that contains all of the ProApps UI elements - from Windows, to Audio Meters, to Toolbars and the Browser.
+
+It contains a bunch of `.car` (CoreUI Archives) files, which can be extracted using [Asset Catalog Tinkerer](https://github.com/insidegui/AssetCatalogTinkerer):
+
+- **AppThemeBits.car:** contains LOTS of PSDs of UI elements.
+- **AppThemeBitsB.car:** looks like a duplicate of `AppThemeBits.car`, but maybe at higher resolution (Retina version?)
+- **Assets.car:** looks like it contains all of the mouse cursors.
+- **NOX.car:** UI Elements such as Checkboxes, Buttons, Steppers, Text Fields, etc.
+- **NOXConsumer.car**: Assuming it's the same as `NOX.car`, except for iMovie?
+- **NOXHud_MOTION.car:** Assuming it's all the UI graphics for the HUD in Motion?
+- **NOXHud.car:** UI graphics for Final Cut Pro's HUD?
+- **NOXInspector.car:** - UI graphics for Final Cut Pro's Inspector?
+- **NOXRevealed.car:** Not sure what these graphics are? Segmented Control?
+- **NOXToken.car:** This bundle looks empty?
+- **NOXToolbar.car**: Looks like it just has two loading animations?
+- **NOXViewer.car** UI graphics for Final Cut Pro's Viewer?
+- **WideSliderIconAppearance.car:** Not sure what these graphics are for?
+
+It contains a human-readible plist file called `Container.moduleLayout`.
+
+It contains a bunch of other interesting plain-text plist files:
+
+- **LKColor.plist:** Colour settings for a huge range of different UI elements (for things like HUDs, etc.)
+- **LKCursor.plist:** Hotspot Locations for various mouse cursors.
+- **SRColor.plist:** Colour settings for a huge range of different UI elements (for things like Audio Waveforms, etc.)
+- **SRCursor.plist:** Hotspot Locations for various mouse cursors.
+- **TLKColor.plist:** Colour settings for various timeline elements.
+
+It also contains a Perl script called `viddiagnose.pl`. I'm ASSUMING this is a script that creates Diagnostic reports for Apple to help debug FCPX?
+
+There are also localised files in LOTS of different languages. In the `English.lproj` folder for example, it contains:
+
+- **Commands.strings:** A binary plist of Command Editor strings.
+- Several `.nib` files for what looks like the Command Editor?
+- **LKLocalizable.strings:** Binary plist which contains a few basic strings for when you trash Final Cut Pro's preferences, and copyright messages.
+- **LunaKit.strings**: Binary plist containing a list of colours (probably for the Command Editor).
+- **ModuleKit.strings:** Binary plist containing text for Window Layouts.
+- **NSProCommandDescriptions.strings:** Binary plist containing a single key (`ChangeWindowLayout`).
+- **NSProCommandNames.strings:** Binary plist containing a single key (`ChangeWindowLayout`). 
 
 ### MediaToolbox
 
